@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Software Quest — Edição Espacial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0d17;
+  --surface: #141827;
+  --surface-2: #1c2237;
+  --border: #242a40;
+  --text: #f3f5fc;
+  --text-2: #a5b0cb;
+  --text-3: #6c7794;
+  --brand: #8b7ff0;
+  --brand-dark: #6c5ce7;
+  --brand-dim: rgba(139, 127, 240, 0.16);
+  --good: #2ecc93;
+  --good-dim: rgba(46, 204, 147, 0.15);
+  --bad: #ff6b6f;
+  --bad-dim: rgba(255, 107, 111, 0.15);
+  --warn: #f0b454;
+  --warn-dim: rgba(240, 180, 84, 0.15);
+  --cyan: #38bdf8;
+  --cyan-dim: rgba(56, 189, 248, 0.15);
+  --radius: 14px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Header Fixo */
+header.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(11, 13, 23, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+}
+.top-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+  letter-spacing: -0.02em;
+}
+.brand .logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 0 16px rgba(108, 92, 231, 0.45);
+}
+.hdr-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lvl-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.lvl-bar-mini {
+  width: 56px;
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lvl-bar-mini > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-dark), var(--cyan));
+  transition: width 0.35s ease;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.pill.xp { color: var(--brand); }
+.pill.ach { color: var(--warn); cursor: pointer; }
+.pill.ach:hover { border-color: var(--warn); }
+
+/* Container Principal */
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 16px 96px;
+}
+
+.view { display: none; animation: fadeIn 0.2s ease; }
+.view.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 { font-size: 24px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em; }
+h2 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.sub { color: var(--text-2); font-size: 14px; margin: 0 0 16px; line-height: 1.5; }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.grid { display: grid; gap: 14px; }
+.grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.grid.cols-4 { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+
+.stat-card { padding: 14px 16px; }
+.stat-card .num { font-size: 22px; font-weight: 800; color: var(--text); }
+.stat-card .lbl { font-size: 12px; color: var(--text-3); margin-top: 2px; font-weight: 500; }
+
+/* Botões */
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+  color: #fff;
+  transition: transform 0.12s, opacity 0.15s, box-shadow 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(108, 92, 231, 0.35); }
+.btn:active { transform: translateY(0); }
+.btn.secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.btn.secondary:hover { border-color: var(--brand); }
+.btn.good { background: linear-gradient(135deg, #1fa97a, var(--good)); }
+.btn.warn { background: linear-gradient(135deg, #d98a1f, var(--warn)); color: #111; }
+.btn.danger { background: var(--bad-dim); color: var(--bad); border: 1px solid rgba(255, 107, 111, 0.35); box-shadow: none; }
+.btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+/* Barra de Progresso */
+.progress {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* ---------- JOGO PRINCIPAL (CANVAS) ---------- */
+.game-shell {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #070912;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  touch-action: none;
+  user-select: none;
+}
+@media (max-width: 720px) {
+  .canvas-wrap { height: 64vh; min-height: 410px; max-height: 540px; }
+}
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+#gameCanvas.playing { cursor: none; }
+
+/* HUD sobre o Canvas */
+.game-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 5;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hud-chip {
+  background: rgba(11, 13, 23, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.hud-btn {
+  pointer-events: all;
+  background: rgba(20, 24, 39, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.hud-btn:hover { background: rgba(139, 127, 240, 0.28); border-color: var(--brand); }
+.hud-btn.active { background: var(--brand-dim); border-color: var(--brand); color: var(--brand); }
+
+.powerup-hud {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 5;
+}
+.pu-badge {
+  background: rgba(11, 13, 23, 0.82);
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+}
+.pu-bar {
+  flex: 1;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pu-bar > div { height: 100%; background: var(--cyan); }
+
+/* Overlays do Jogo */
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 20, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  z-index: 10;
+}
+.game-overlay.hidden { display: none; }
+.overlay-box {
+  max-width: 460px;
+  width: 100%;
+  background: rgba(20, 24, 39, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+.overlay-title { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
+.overlay-sub { font-size: 13px; color: var(--text-2); margin: 0 0 16px; line-height: 1.5; }
+.controls-hint {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+.hint-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.hint-item b { color: var(--text); display: block; margin-bottom: 2px; }
+
+.run-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.run-stat {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 6px;
+}
+.run-stat .v { font-size: 18px; font-weight: 800; }
+.run-stat .k { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+.game-bar-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-2);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- MODAIS (CÁPSULA / SEGUNDA CHANCE / CONFIRMAÇÃO) ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 16, 0.8);
+  backdrop-filter: blur(6px);
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  max-width: 540px;
+  width: 100%;
+  padding: 22px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.modal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.modal-tag.capsule { background: var(--cyan-dim); color: var(--cyan); }
+.modal-tag.revive { background: var(--warn-dim); color: var(--warn); }
+
+/* Questões */
+.qtext { font-size: 16px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
+.opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+  transition: border-color 0.15s, background 0.15s;
+}
+.opt:hover { border-color: var(--brand); }
+.opt.correct { border-color: var(--good); background: var(--good-dim); color: var(--good); }
+.opt.incorrect { border-color: var(--bad); background: var(--bad-dim); color: var(--bad); }
+.opt.disabled { pointer-events: none; }
+
+.feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.feedback.good { background: var(--good-dim); color: var(--good); border: 1px solid rgba(46, 204, 147, 0.3); }
+.feedback.bad { background: var(--bad-dim); color: var(--bad); border: 1px solid rgba(255, 107, 111, 0.3); }
+.feedback b { display: block; margin-bottom: 3px; font-size: 14px; }
+
+.powerup-reward {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(139, 127, 240, 0.18));
+  border: 1px solid var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.powerup-reward .ic { font-size: 28px; }
+
+/* ---------- CONQUISTAS ---------- */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn.active {
+  background: var(--brand-dim);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.badge-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0.55;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.badge-card.unlocked {
+  opacity: 1;
+  border-color: rgba(139, 127, 240, 0.45);
+  background: linear-gradient(180deg, var(--surface), rgba(139, 127, 240, 0.06));
+}
+.badge-top { display: flex; align-items: center; gap: 10px; }
+.badge-ic { font-size: 26px; }
+.badge-nm { font-size: 14px; font-weight: 700; }
+.badge-cat { font-size: 11px; color: var(--text-3); }
+.badge-desc { font-size: 12px; color: var(--text-2); line-height: 1.4; }
+.badge-prog-txt { font-size: 11px; color: var(--cyan); font-weight: 600; margin-top: 2px; }
+
+/* ---------- ESTUDO EXTRA ---------- */
+.mod-card { cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+.mod-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.mod-card .icon { font-size: 28px; margin-bottom: 8px; }
+.mod-card .tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-dim);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+.crumb { color: var(--text-2); font-size: 13px; cursor: pointer; margin-bottom: 12px; display: inline-block; }
+.crumb:hover { color: var(--brand); }
+.timer-bar { height: 5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.timer-bar > div { height: 100%; background: var(--warn); transition: width 0.2s linear; }
+.drop { min-height: 44px; background: var(--surface-2); border: 1.5px dashed var(--border); border-radius: 10px; padding: 8px; margin-bottom: 8px; }
+.drop .step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin: 5px 0;
+  cursor: grab;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.match-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.match-row select {
+  flex: 1;
+  min-width: 200px;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+}
+input[type=text] {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+/* Toast em tempo real (topo direito) */
+.toast-container {
+  position: fixed;
+  top: 68px;
+  right: 16px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  max-width: 320px;
+}
+.toast-item {
+  background: rgba(20, 24, 39, 0.96);
+  border: 1px solid var(--brand);
+  border-left: 4px solid var(--warn);
+  color: var(--text);
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  animation: toastIn 0.3s ease, toastOut 0.35s ease 3.1s forwards;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(30px); }
+}
+
+/* Navegação Inferior */
+footer.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(14, 17, 29, 0.94);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+}
+footer.nav button {
+  flex: 1;
+  max-width: 170px;
+  background: none;
+  border: none;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  transition: color 0.15s, background 0.15s;
+}
+footer.nav button.active {
+  color: var(--brand);
+  background: var(--brand-dim);
+}
+footer.nav .ic { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER FIXO -->
+<header class="top">
+  <div class="top-inner">
+    <div class="brand" onclick="goView('play')">
+      <div class="logo">⚡</div>
+      <span>Software Quest</span>
+    </div>
+    <div class="hdr-stats">
+      <div class="lvl-box" title="Nível atual e progresso de XP">
+        <span>🏆 Nv. <span id="levelTop">1</span></span>
+        <div class="lvl-bar-mini"><div id="levelBarTop" style="width:0%"></div></div>
+      </div>
+      <div class="pill xp">✨ <span id="xpTop">0</span> XP</div>
+      <div class="pill ach" onclick="goView('achievements')">🏅 <span id="achTop">0/17</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- TOASTS DE CONQUISTAS -->
+<div id="toastContainer" class="toast-container"></div>
+
+<main class="app">
+
+  <!-- ABA 1: JOGAR (PRINCIPAL) -->
+  <section id="view-play" class="view active">
+    <div class="game-shell">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- HUD Durante a Partida -->
+        <div class="game-hud" id="gameHud" style="display:none">
+          <div class="hud-group">
+            <span class="hud-chip">⏱️ <span id="hudTime">0.0s</span></span>
+            <span class="hud-chip" style="color:var(--cyan)">💨 <span id="hudDodged">0</span></span>
+            <span class="hud-chip" style="color:var(--warn)">⚡ <span id="hudNear">0</span></span>
+            <span class="hud-chip" style="color:var(--good)">💥 <span id="hudKills">0</span></span>
+            <span class="hud-chip" style="color:var(--text-2)">🏆 <span id="hudBest">0.0s</span></span>
+          </div>
+          <div class="hud-group">
+            <button class="hud-btn" id="hudAutoFireBtn" onclick="toggleAutoFire()">Tiro Auto: OFF</button>
+            <button class="hud-btn" id="hudMuteBtn" onclick="toggleMute()">🔊 Som</button>
+            <button class="hud-btn" id="hudPauseBtn" onclick="togglePause()">⏸ Pausar</button>
+          </div>
+        </div>
+
+        <!-- Power-ups Ativos -->
+        <div class="powerup-hud" id="powerupHud"></div>
+
+        <!-- Overlay Inicial -->
+        <div class="game-overlay" id="overlayStart">
+          <div class="overlay-box">
+            <div style="font-size:36px;margin-bottom:6px">🚀</div>
+            <h1 class="overlay-title">Caça-Bugs Espacial</h1>
+            <p class="overlay-sub">Desvie dos asteroides-bug, faça raspões radicais e sobreviva o máximo possível. Colete <b>Cápsulas de Conhecimento 📘</b> opcionais para ganhar Power-Ups!</p>
+            <div class="controls-hint">
+              <div class="hint-item"><b>🖱️ Mouse / Toque / WASD</b>Mova sua nave livremente</div>
+              <div class="hint-item"><b>🔫 Clique / Espaço</b>Atire para destruir bugs</div>
+              <div class="hint-item"><b>⚡ Raspão (Near-Miss)</b>Passe perto para bônus extra</div>
+              <div class="hint-item"><b>📘 Cápsula Opcional</b>Responda 1 pergunta = Power-Up!</div>
+            </div>
+            <div class="btn-row" style="justify-content:center;margin-top:8px">
+              <button class="btn" onclick="startGame()" style="padding:13px 28px;font-size:15px">🚀 Iniciar Voo</button>
+              <button class="btn secondary" id="startAutoFireBtn" onclick="toggleAutoFire()">Tiro Auto: OFF</button>
+              <button class="btn secondary" id="startMuteBtn" onclick="toggleMute()">🔊</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay Pausa -->
+        <div class="game-overlay hidden" id="overlayPause">
+          <div class="overlay-box">
+            <div style="font-size:34px;margin-bottom:6px">⏸️</div>
+            <h2 class="overlay-title">Voo Pausado</h2>
+            <p class="overlay-sub">Respire fundo, piloto. Os bugs estão congelados no espaço.</p>
+            <div class="btn-row" style="justify-content:center">
+              <button class="btn" onclick="togglePause()">▶ Retomar Voo</button>
+              <button class="btn secondary" onclick="startGame()">🔄 Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay Game Over -->
+        <div class="game-overlay hidden" id="overlayOver">
+          <div class="overlay-box">
+            <div style="font-size:36px;margin-bottom:4px">💥</div>
+            <h2 class="overlay-title">Colisão Detectada!</h2>
+            <p class="overlay-sub" id="overSubtitle">Bom voo! Veja o resumo da sua missão:</p>
+            <div class="run-stats">
+              <div class="run-stat"><div class="v" id="overTime">0.0s</div><div class="k">Tempo</div></div>
+              <div class="run-stat"><div class="v" style="color:var(--cyan)" id="overDodged">0</div><div class="k">Desviados</div></div>
+              <div class="run-stat"><div class="v" style="color:var(--warn)" id="overNear">0</div><div class="k">Raspões</div></div>
+              <div class="run-stat"><div class="v" style="color:var(--good)" id="overKills">0</div><div class="k">Destruídos</div></div>
+              <div class="run-stat"><div class="v" style="color:var(--brand)" id="overXP">+0</div><div class="k">XP Ganho</div></div>
+              <div class="run-stat"><div class="v" id="overBest">0.0s</div><div class="k">Recorde</div></div>
+            </div>
+            <div class="btn-row" style="justify-content:center">
+              <button class="btn" onclick="startGame()">🚀 Jogar Novamente</button>
+              <button class="btn warn" id="reviveBtn" onclick="openReviveQuiz()" style="display:none">🔧 Responder 1 pergunta para continuar (1x)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-bar-bottom">
+        <span>💡 <b>Dica:</b> Quer a conquista <i>Piloto Fantasma</i>? Deixe o Tiro Auto em OFF e sobreviva 30s sem atirar!</span>
+        <span>Recorde pessoal: <b id="barBestTime" style="color:var(--text)">0.0s</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 2: CONQUISTAS -->
+  <section id="view-achievements" class="view">
+    <h1>🏅 Conquistas</h1>
+    <p class="sub">Desbloqueie medalhas desviando de asteroides, aprendendo Engenharia de Software e subindo de nível.</p>
+    <div class="filter-row" id="achFilters">
+      <button class="filter-btn active" onclick="setAchFilter('all', this)">Todas</button>
+      <button class="filter-btn" onclick="setAchFilter('arcade', this)">🚀 Pilotagem & Desvio</button>
+      <button class="filter-btn" onclick="setAchFilter('learn', this)">📘 Aprendizado</button>
+      <button class="filter-btn" onclick="setAchFilter('progress', this)">⭐ Progresso</button>
+    </div>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </section>
+
+  <!-- ABA 3: ESTUDO EXTRA -->
+  <section id="view-study" class="view">
+    <!-- Lista de Módulos -->
+    <div id="studyHome">
+      <h1>📘 Estudo Extra (Opcional)</h1>
+      <p class="sub">Pratique Engenharia de Software no seu ritmo para ganhar XP bônus e desbloquear conquistas de aprendizado.</p>
+      <div class="grid cols-2" id="modulesList"></div>
+    </div>
+
+    <!-- Seleção de Modo -->
+    <div id="studyMode" style="display:none">
+      <span class="crumb" onclick="showStudyHome()">← Voltar aos módulos</span>
+      <h1 id="modTitle">Módulo</h1>
+      <p class="sub" id="modDesc"></p>
+      <div class="grid cols-2">
+        <div class="card mod-card" onclick="startStudySession('training')">
+          <div class="icon">📘</div>
+          <h2>Modo Treinamento</h2>
+          <p class="sub" style="margin-bottom:0">Aprenda com explicações detalhadas e sem pressão de tempo.</p>
+        </div>
+        <div class="card mod-card" onclick="startStudySession('challenge')">
+          <div class="icon">⏱️</div>
+          <h2>Modo Desafio</h2>
+          <p class="sub" style="margin-bottom:0">Tempo limitado por questão e bônus de XP por sequência de acertos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sessão de Questões -->
+    <div id="studySession" style="display:none">
+      <span class="crumb" onclick="exitStudySession()">← Sair da prática</span>
+      <div class="card">
+        <div id="timerWrap" style="display:none" class="timer-bar"><div id="timerFill" style="width:100%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-3);margin-bottom:12px">
+          <span id="qProgress">Questão 1 de 8</span>
+          <span id="qXpTag" style="color:var(--brand);font-weight:700">+10 XP</span>
+        </div>
+        <div class="qtext" id="qText"></div>
+        <div id="qBody"></div>
+        <div id="qFeedback"></div>
+        <div class="btn-row">
+          <button class="btn" id="qSubmitBtn" style="display:none">Confirmar</button>
+          <button class="btn" id="qNextBtn" onclick="nextStudyQuestion()" style="display:none">Próxima →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resultado da Sessão -->
+    <div id="studyResult" style="display:none">
+      <div class="card" style="text-align:center;padding:30px 20px">
+        <div style="font-size:40px" id="resIcon">🎉</div>
+        <h1 id="resTitle">Sessão concluída!</h1>
+        <p class="sub" id="resSub"></p>
+        <div class="grid cols-4" style="margin:18px 0">
+          <div class="card stat-card"><div class="num" id="resCorrect">0</div><div class="lbl">Acertos</div></div>
+          <div class="card stat-card"><div class="num" id="resTotal">0</div><div class="lbl">Questões</div></div>
+          <div class="card stat-card"><div class="num" style="color:var(--brand)" id="resXP">0</div><div class="lbl">XP Ganho</div></div>
+          <div class="card stat-card"><div class="num" style="color:var(--warn)" id="resStreak">0</div><div class="lbl">Melhor Sequência</div></div>
+        </div>
+        <div class="btn-row" style="justify-content:center">
+          <button class="btn secondary" onclick="showStudyHome()">Outros Módulos</button>
+          <button class="btn" onclick="retryStudySession()">Praticar Novamente</button>
+          <button class="btn good" onclick="goView('play')">🚀 Voltar ao Jogo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 4: PERFIL -->
+  <section id="view-profile" class="view">
+    <h1>👤 Perfil do Piloto</h1>
+    <p class="sub">Acompanhe sua evolução no espaço e nos estudos de Engenharia de Software.</p>
+
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="font-size:18px;font-weight:800" id="profLevelName">Iniciante</div>
+          <div class="sub" style="margin:2px 0 0">Nível <span id="profLevelNum">1</span> de 8</div>
+        </div>
+        <div style="font-weight:700;color:var(--brand)" id="profXpNext">0 / 100 XP</div>
+      </div>
+      <div class="progress"><div id="profLevelBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <label class="sub" style="display:block;margin-bottom:6px">Nome do piloto</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="nameInput" placeholder="Digite seu nome" style="flex:1;min-width:200px">
+        <button class="btn" onclick="saveName()">Salvar Nome</button>
+      </div>
+    </div>
+
+    <h2 style="margin-bottom:10px">🚀 Estatísticas de Voo</h2>
+    <div class="grid cols-4" style="margin-bottom:18px">
+      <div class="card stat-card"><div class="num" id="stBestTime">0.0s</div><div class="lbl">Melhor Tempo</div></div>
+      <div class="card stat-card"><div class="num" style="color:var(--cyan)" id="stDodged">0</div><div class="lbl">Asteroides Desviados</div></div>
+      <div class="card stat-card"><div class="num" style="color:var(--warn)" id="stNear">0</div><div class="lbl">Raspões Totais</div></div>
+      <div class="card stat-card"><div class="num" style="color:var(--good)" id="stKills">0</div><div class="lbl">Bugs Destruídos</div></div>
+      <div class="card stat-card"><div class="num" style="color:var(--bad)" id="stGiants">0</div><div class="lbl">Críticos Destruídos</div></div>
+      <div class="card stat-card"><div class="num" id="stGames">0</div><div class="lbl">Voos Realizados</div></div>
+      <div class="card stat-card"><div class="num" style="color:var(--brand)" id="stLearnStreak">0</div><div class="lbl">Melhor Seq. Estudos</div></div>
+      <div class="card stat-card"><div class="num" id="stLearnPct">0%</div><div class="lbl">Aproveitamento Quiz</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h2 style="margin-bottom:10px">📘 Desempenho por Módulo</h2>
+      <div id="perfByModule"></div>
+    </div>
+
+    <button class="btn danger" onclick="openResetModal()">🗑️ Reiniciar Todo o Progresso</button>
+  </section>
+
+</main>
+
+<!-- MODAL DE PERGUNTA EM VOO (CÁPSULA / SEGUNDA CHANCE) -->
+<div class="modal-backdrop" id="flightQuizModal">
+  <div class="modal-card">
+    <div id="fqTag" class="modal-tag capsule">📘 Cápsula de Conhecimento</div>
+    <div class="qtext" id="fqText"></div>
+    <div id="fqOpts"></div>
+    <div id="fqFeedback"></div>
+    <div id="fqReward"></div>
+    <div class="btn-row" id="fqActions" style="display:none">
+      <button class="btn" id="fqContinueBtn" onclick="closeFlightQuiz()">🚀 Retomar Voo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE CONFIRMAÇÃO DE RESET -->
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal-card" style="max-width:400px;text-align:center">
+    <div style="font-size:36px;margin-bottom:8px">⚠️</div>
+    <h2 style="margin-bottom:8px">Reiniciar Progresso?</h2>
+    <p class="sub">Isso vai apagar seu XP, conquistas, recordes de voo e histórico de estudos permanentemente.</p>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn secondary" onclick="closeResetModal()">Cancelar</button>
+      <button class="btn danger" onclick="confirmReset()">Sim, apagar tudo</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVEGAÇÃO INFERIOR -->
+<footer class="nav">
+  <button class="active" data-v="play" onclick="goView('play')"><span class="ic">🚀</span>Jogar</button>
+  <button data-v="achievements" onclick="goView('achievements')"><span class="ic">🏅</span>Conquistas</button>
+  <button data-v="study" onclick="goView('study')"><span class="ic">📘</span>Estudo Extra</button>
+  <button data-v="profile" onclick="goView('profile')"><span class="ic">👤</span>Perfil</button>
+</footer>
+
+<script>
+/* ==========================================================================
+   1. DADOS: NÍVEIS, QUESTÕES E CONQUISTAS
+   ========================================================================== */
+const LEVELS = [
+  { name: "Iniciante", xp: 0 },
+  { name: "Aprendiz", xp: 100 },
+  { name: "Analista Júnior", xp: 250 },
+  { name: "Desenvolvedor Júnior", xp: 450 },
+  { name: "Desenvolvedor Pleno", xp: 700 },
+  { name: "Engenheiro de Software", xp: 1000 },
+  { name: "Especialista", xp: 1400 },
+  { name: "Mestre em Engenharia de Software", xp: 1900 }
+];
+
+const MODULES = {
+  req: {
+    name: "Levantamento e Análise de Requisitos",
+    icon: "📋",
+    desc: "Aprenda a identificar, priorizar e documentar requisitos de software.",
+    questions: [
+      {
+        type: "mc", diff: 1,
+        q: 'Um cliente diz: "o sistema precisa calcular o valor total do pedido com desconto". Isso é um exemplo de:',
+        opts: ["Requisito funcional", "Requisito não funcional", "Regra de negócio apenas, sem relação com requisitos", "Caso de teste"],
+        correct: 0,
+        exp: "É um requisito funcional: descreve uma ação/comportamento que o sistema deve executar (calcular o total com desconto)."
+      },
+      {
+        type: "mc", diff: 1,
+        q: '"O sistema deve responder a qualquer consulta em menos de 2 segundos." Esse é um exemplo de requisito:',
+        opts: ["Funcional", "Não funcional (desempenho)", "Regra de negócio", "Caso de uso"],
+        correct: 1,
+        exp: "Requisitos não funcionais descrevem qualidades do sistema (desempenho, segurança, usabilidade), não ações específicas."
+      },
+      {
+        type: "tf", diff: 1,
+        q: "Requisitos não funcionais nunca podem ser medidos ou testados.",
+        opts: ["Verdadeiro", "Falso"],
+        correct: 1,
+        exp: 'Falso. Requisitos não funcionais devem ser mensuráveis sempre que possível (ex: "responder em até 2s"), para que possam ser validados.'
+      },
+      {
+        type: "order", diff: 2,
+        q: "Organize as etapas típicas de elicitação de requisitos na ordem correta:",
+        steps: ["Identificar stakeholders", "Realizar entrevistas e questionários", "Documentar os requisitos levantados", "Validar requisitos com o cliente"],
+        correctOrder: [0, 1, 2, 3],
+        exp: "Primeiro identifica-se quem são os interessados, depois coleta-se informação com eles, documenta-se o que foi levantado e, por fim, valida-se com o cliente antes de prosseguir."
+      },
+      {
+        type: "mc", diff: 2,
+        q: 'Na técnica MoSCoW, a categoria "S" (Should have) representa requisitos que são:',
+        opts: ["Obrigatórios para o lançamento", "Importantes, mas não críticos para a primeira entrega", "Desejáveis, sem grande impacto se ausentes", "Não serão implementados agora"],
+        correct: 1,
+        exp: "MoSCoW: Must (obrigatório), Should (importante mas não crítico), Could (desejável), Won't (fora do escopo atual)."
+      },
+      {
+        type: "find", diff: 2,
+        q: "Qual dos requisitos abaixo está mal definido (ambíguo demais para ser implementado)?",
+        opts: [
+          "O sistema deve permitir login com e-mail e senha",
+          "O sistema deve ser rápido e fácil de usar",
+          "O sistema deve enviar e-mail de confirmação em até 5 minutos após o cadastro",
+          "O sistema deve armazenar o CPF do usuário com no máximo 11 dígitos"
+        ],
+        correct: 1,
+        exp: '"Rápido e fácil de usar" é subjetivo e não mensurável — um bom requisito precisa de critérios claros e verificáveis.'
+      },
+      {
+        type: "mc", diff: 1,
+        q: "Qual técnica consiste em observar o usuário executando suas tarefas no ambiente real de trabalho?",
+        opts: ["Entrevista", "Questionário", "Observação (etnografia)", "Prototipação"],
+        correct: 2,
+        exp: "A observação direta revela necessidades que o usuário muitas vezes não verbaliza em entrevistas."
+      },
+      {
+        type: "mc", diff: 3,
+        q: "Uma história de usuário bem escrita geralmente segue o formato:",
+        opts: [
+          "Como [persona], eu quero [funcionalidade] para que [benefício]",
+          "O sistema deve fazer X sempre que Y acontecer",
+          "Se A então B, senão C",
+          "Tabela com entradas e saídas esperadas"
+        ],
+        correct: 0,
+        exp: "O formato clássico de história de usuário conecta o papel do usuário, a necessidade e o valor/benefício esperado."
+      }
+    ]
+  },
+  doc: {
+    name: "Documentação de Software",
+    icon: "📄",
+    desc: "Domine os principais documentos e diagramas usados em projetos de software.",
+    questions: [
+      {
+        type: "mc", diff: 1,
+        q: "Qual documento descreve, em alto nível, o problema que o sistema resolve, seus objetivos e seu público-alvo?",
+        opts: ["Documento de Visão do Projeto", "Casos de uso", "Diagrama de classes", "Manual do usuário"],
+        correct: 0,
+        exp: "O Documento de Visão apresenta a motivação do projeto e seus objetivos de forma geral, antes do detalhamento técnico."
+      },
+      {
+        type: "match", diff: 2,
+        q: "Associe cada diagrama UML à sua finalidade principal:",
+        pairs: [
+          { left: "Diagrama de Classes", right: "Mostrar atributos, métodos e relações entre classes" },
+          { left: "Diagrama de Sequência", right: "Mostrar a ordem temporal das mensagens entre objetos" },
+          { left: "Diagrama de Casos de Uso", right: "Mostrar interações entre atores e funcionalidades do sistema" },
+          { left: "Diagrama de Atividades", right: "Mostrar o fluxo de um processo ou algoritmo" }
+        ],
+        exp: "Cada diagrama UML tem um foco: estrutura (classes), interação no tempo (sequência), interação com atores (casos de uso) e fluxo de processo (atividades)."
+      },
+      {
+        type: "mc", diff: 2,
+        q: 'Em um caso de uso, o "ator" representa:',
+        opts: ["Uma classe do sistema", "Quem ou o que interage com o sistema (usuário, outro sistema)", "Um erro no sistema", "Um requisito não funcional"],
+        correct: 1,
+        exp: "O ator é qualquer entidade externa (pessoa ou sistema) que interage com o sistema para alcançar um objetivo."
+      },
+      {
+        type: "tf", diff: 1,
+        q: "A Especificação de Requisitos de Software (ERS) deve conter apenas requisitos funcionais.",
+        opts: ["Verdadeiro", "Falso"],
+        correct: 1,
+        exp: "Falso. A ERS deve conter requisitos funcionais E não funcionais, além de restrições e regras de negócio."
+      },
+      {
+        type: "find", diff: 2,
+        q: "Qual item NÃO pertence tipicamente a um documento de caso de uso?",
+        opts: ["Ator principal", "Fluxo principal de eventos", "Consulta SQL otimizada", "Pré-condições e pós-condições"],
+        correct: 2,
+        exp: "Consultas SQL são detalhes de implementação, não fazem parte da especificação de um caso de uso, que é independente de tecnologia."
+      },
+      {
+        type: "order", diff: 3,
+        q: "Ordene o fluxo típico de criação da documentação em um projeto:",
+        steps: ["Documento de Visão do Projeto", "Especificação de Requisitos (ERS)", "Casos de uso e diagramas UML", "Documentação técnica de APIs"],
+        correctOrder: [0, 1, 2, 3],
+        exp: "Primeiro define-se a visão geral, depois os requisitos detalhados, em seguida a modelagem (casos de uso/UML) e por fim a documentação técnica de implementação."
+      },
+      {
+        type: "mc", diff: 1,
+        q: "Por que é importante manter um histórico de alterações (versionamento) na documentação?",
+        opts: [
+          "Para deixar o documento mais longo",
+          "Para rastrear mudanças, responsáveis e decisões ao longo do tempo",
+          "Não é importante, pode ser descartado",
+          "Apenas para fins estéticos"
+        ],
+        correct: 1,
+        exp: "O histórico de versões permite rastrear o que mudou, quando e por quê — essencial para auditoria e comunicação entre a equipe."
+      },
+      {
+        type: "mc", diff: 2,
+        q: 'Um diagrama de classes mostra um relacionamento de "composição" entre Pedido e ItemPedido. Isso indica que:',
+        opts: [
+          "ItemPedido pode existir independentemente de Pedido",
+          "ItemPedido não pode existir sem o Pedido ao qual pertence",
+          "Não há relação real entre as classes",
+          "Pedido herda de ItemPedido"
+        ],
+        correct: 1,
+        exp: 'Composição é uma relação forte "todo-parte": a parte (ItemPedido) não existe sem o todo (Pedido).'
+      }
+    ]
+  }
+};
+
+const ACHIEVEMENTS = [
+  // Arcade
+  { id: "dodge25", cat: "arcade", ic: "🛸", name: "Esquiva Inicial", desc: "Desviar de 25 asteroides no total.", goal: 25, prog: s => s.totalDodged },
+  { id: "dodge150", cat: "arcade", ic: "💨", name: "Mestre da Esquiva", desc: "Desviar de 150 asteroides no total.", goal: 150, prog: s => s.totalDodged },
+  { id: "near5run", cat: "arcade", ic: "😅", name: "Por um Fio", desc: "Fazer 5 raspões em uma única partida." },
+  { id: "near25", cat: "arcade", ic: "⚡", name: "Reflexos de Aço", desc: "Acumular 25 raspões no total.", goal: 25, prog: s => s.totalNearMiss },
+  { id: "ghost30", cat: "arcade", ic: "👻", name: "Piloto Fantasma", desc: "Sobreviver 30 segundos sem dar nenhum tiro." },
+  { id: "survive60", cat: "arcade", ic: "⏱️", name: "Sobrevivente Espacial", desc: "Sobreviver 60 segundos em uma única partida." },
+  { id: "kills25run", cat: "arcade", ic: "🐛", name: "Caçador de Bugs", desc: "Destruir 25 asteroides em uma única partida." },
+  { id: "giants5", cat: "arcade", ic: "💥", name: "Destruidor de Críticos", desc: "Destruir 5 asteroides gigantes no total.", goal: 5, prog: s => s.totalGiants },
+  // Learn
+  { id: "firstLearn", cat: "learn", ic: "🥇", name: "Primeiro Aprendizado", desc: "Acertar sua primeira pergunta de Engenharia de Software." },
+  { id: "capsules3", cat: "learn", ic: "🧠", name: "Cérebro Blindado", desc: "Ativar 3 Cápsulas de Conhecimento na mesma partida." },
+  { id: "hotfix", cat: "learn", ic: "🔧", name: "Hotfix em Produção", desc: 'Usar "Debugar Nave" com sucesso para continuar.' },
+  { id: "streak5", cat: "learn", ic: "🔥", name: "Em Chamas", desc: "Acertar 5 perguntas seguidas sem errar.", goal: 5, prog: s => s.bestLearnStreak },
+  { id: "reqMaster", cat: "learn", ic: "🔍", name: "Detetive de Requisitos", desc: "80%+ de acerto em Requisitos (mín. 5 questões)." },
+  { id: "docMaster", cat: "learn", ic: "📚", name: "Mestre da Documentação", desc: "80%+ de acerto em Documentação (mín. 5 questões)." },
+  // Progress
+  { id: "lvl3", cat: "progress", ic: "🎖️", name: "Piloto Sênior", desc: "Alcançar o Nível 3.", goal: 3, prog: s => getLevelIndex(s.xp) + 1 },
+  { id: "lvl5", cat: "progress", ic: "🚀", name: "Engenheiro Espacial", desc: "Alcançar o Nível 5.", goal: 5, prog: s => getLevelIndex(s.xp) + 1 },
+  { id: "legend12", cat: "progress", ic: "👑", name: "Lenda do Software Quest", desc: "Desbloquear 12 conquistas.", goal: 12, prog: s => s.badges.length }
+];
+
+const POWERUPS = [
+  { id: "shield", ic: "🛡️", name: "Escudo de Código", desc: "Protege contra 1 colisão e explode bugs próximos!" },
+  { id: "triple", ic: "🔱", name: "Tiro Triplo", desc: "8 segundos disparando 3 projéteis em leque!" },
+  { id: "slowmo", ic: "❄️", name: "Debug Slow-Mo", desc: "7 segundos reduzindo velocidade dos bugs em 50%!" },
+  { id: "pulse", ic: "💥", name: "Pulso Refactor", desc: "Destrói todos os asteroides na tela agora!" }
+];
+
+/* ==========================================================================
+   2. ESTADO GLOBAL E PERSISTÊNCIA
+   ========================================================================== */
+const STORAGE_KEY = "sq_astro_v2";
+let state = null;
+let achFilter = "all";
+
+function defaultState() {
+  return {
+    name: "Piloto",
+    xp: 0,
+    badges: [],
+    bestTime: 0,
+    totalDodged: 0,
+    totalNearMiss: 0,
+    totalKills: 0,
+    totalGiants: 0,
+    totalGames: 0,
+    totalAnswered: 0,
+    totalCorrect: 0,
+    learnStreak: 0,
+    bestLearnStreak: 0,
+    perModule: { req: { correct: 0, total: 0 }, doc: { correct: 0, total: 0 } },
+    muted: false
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    state = raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+    if (!state.perModule) state.perModule = { req: { correct: 0, total: 0 }, doc: { correct: 0, total: 0 } };
+  } catch (e) {
+    state = defaultState();
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getLevelIndex(xp) {
+  let idx = 0;
+  for (let i = 0; i < LEVELS.length; i++) {
+    if (xp >= LEVELS[i].xp) idx = i;
+  }
+  return idx;
+}
+
+function showToast(msg) {
+  const wrap = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast-item";
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+function unlockBadge(id) {
+  if (state.badges.includes(id)) return;
+  state.badges.push(id);
+  const b = ACHIEVEMENTS.find(a => a.id === id);
+  if (b) {
+    playSfx("badge");
+    showToast(`🏅 Conquista: ${b.ic} ${b.name}`);
+  }
+  saveState();
+  renderHeader();
+  if (state.badges.length >= 12) unlockBadge("legend12");
+}
+
+function checkAllBadges() {
+  if (state.totalDodged >= 25) unlockBadge("dodge25");
+  if (state.totalDodged >= 150) unlockBadge("dodge150");
+  if (state.totalNearMiss >= 25) unlockBadge("near25");
+  if (state.totalGiants >= 5) unlockBadge("giants5");
+  if (state.totalCorrect >= 1) unlockBadge("firstLearn");
+  if (state.bestLearnStreak >= 5) unlockBadge("streak5");
+
+  const req = state.perModule.req;
+  if (req && req.total >= 5 && req.correct / req.total >= 0.8) unlockBadge("reqMaster");
+  const doc = state.perModule.doc;
+  if (doc && doc.total >= 5 && doc.correct / doc.total >= 0.8) unlockBadge("docMaster");
+
+  const lvl = getLevelIndex(state.xp) + 1;
+  if (lvl >= 3) unlockBadge("lvl3");
+  if (lvl >= 5) unlockBadge("lvl5");
+  if (state.badges.length >= 12) unlockBadge("legend12");
+}
+
+/* ==========================================================================
+   3. WEB AUDIO API (EFEITOS SONOROS SINTETIZADOS)
+   ========================================================================== */
+let audioCtx = null;
+function ensureAudio() {
+  if (state.muted) return null;
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function playSfx(type) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  if (type === "shoot") {
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(620, now);
+    osc.frequency.exponentialRampToValueAtTime(220, now + 0.08);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    osc.start(now); osc.stop(now + 0.08);
+  } else if (type === "hit") {
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(180, now);
+    osc.frequency.exponentialRampToValueAtTime(55, now + 0.14);
+    gain.gain.setValueAtTime(0.11, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    osc.start(now); osc.stop(now + 0.14);
+  } else if (type === "near") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(740, now);
+    osc.frequency.exponentialRampToValueAtTime(1180, now + 0.12);
+    gain.gain.setValueAtTime(0.07, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    osc.start(now); osc.stop(now + 0.12);
+  } else if (type === "capsule") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(523, now);
+    osc.frequency.setValueAtTime(659, now + 0.07);
+    osc.frequency.setValueAtTime(784, now + 0.14);
+    gain.gain.setValueAtTime(0.1, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.start(now); osc.stop(now + 0.25);
+  } else if (type === "good") {
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(523, now);
+    osc.frequency.setValueAtTime(659, now + 0.08);
+    osc.frequency.setValueAtTime(1046, now + 0.16);
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    osc.start(now); osc.stop(now + 0.32);
+  } else if (type === "bad") {
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    osc.start(now); osc.stop(now + 0.22);
+  } else if (type === "badge") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, now);
+    osc.frequency.setValueAtTime(880, now + 0.09);
+    osc.frequency.setValueAtTime(1320, now + 0.18);
+    gain.gain.setValueAtTime(0.11, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+    osc.start(now); osc.stop(now + 0.36);
+  } else if (type === "pulse") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(60, now + 0.35);
+    gain.gain.setValueAtTime(0.16, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    osc.start(now); osc.stop(now + 0.35);
+  }
+}
+
+function toggleMute() {
+  state.muted = !state.muted;
+  saveState();
+  updateMuteButtons();
+}
+
+function updateMuteButtons() {
+  const txt = state.muted ? "🔇 Mudo" : "🔊 Som";
+  document.getElementById("hudMuteBtn").textContent = txt;
+  document.getElementById("startMuteBtn").textContent = state.muted ? "🔇" : "🔊";
+}
+
+/* ==========================================================================
+   4. NAVEGAÇÃO E RENDERIZAÇÃO DE UI
+   ========================================================================== */
+function goView(name) {
+  if (name !== "play" && game.running && !game.paused) {
+    togglePause(true);
+  }
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + name).classList.add("active");
+  document.querySelectorAll("footer.nav button").forEach(b => b.classList.toggle("active", b.dataset.v === name));
+
+  renderHeader();
+  if (name === "play") resizeCanvas();
+  if (name === "achievements") renderBadges();
+  if (name === "study") { showStudyHome(); renderModules(); }
+  if (name === "profile") renderProfile();
+  window.scrollTo(0, 0);
+}
+
+function renderHeader() {
+  const idx = getLevelIndex(state.xp);
+  const next = LEVELS[idx + 1];
+  const base = LEVELS[idx].xp;
+  const pct = next ? Math.min(100, Math.round(((state.xp - base) / (next.xp - base)) * 100)) : 100;
+
+  document.getElementById("levelTop").textContent = idx + 1;
+  document.getElementById("levelBarTop").style.width = pct + "%";
+  document.getElementById("xpTop").textContent = state.xp;
+  document.getElementById("achTop").textContent = `${state.badges.length}/${ACHIEVEMENTS.length}`;
+  document.getElementById("barBestTime").textContent = state.bestTime.toFixed(1) + "s";
+}
+
+function setAchFilter(cat, btn) {
+  achFilter = cat;
+  document.querySelectorAll("#achFilters .filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderBadges();
+}
+
+function renderBadges() {
+  const wrap = document.getElementById("badgeGrid");
+  wrap.innerHTML = "";
+  const catNames = { arcade: "🚀 Pilotagem & Desvio", learn: "📘 Aprendizado", progress: "⭐ Progresso" };
+
+  ACHIEVEMENTS.filter(a => achFilter === "all" || a.cat === achFilter).forEach(a => {
+    const unlocked = state.badges.includes(a.id);
+    const card = document.createElement("div");
+    card.className = "badge-card" + (unlocked ? " unlocked" : "");
+
+    let progHtml = "";
+    if (a.goal && a.prog) {
+      const val = Math.min(a.goal, a.prog(state));
+      const pct = Math.round((val / a.goal) * 100);
+      progHtml = `
+        <div class="badge-prog-txt">${unlocked ? "✅ Concluída" : `${val} / ${a.goal}`}</div>
+        <div class="progress" style="margin-top:4px;height:6px"><div style="width:${unlocked ? 100 : pct}%"></div></div>
+      `;
+    } else {
+      progHtml = `<div class="badge-prog-txt" style="color:${unlocked ? "var(--good)" : "var(--text-3)"}">${unlocked ? "✅ Desbloqueada" : "🔒 Bloqueada"}</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="badge-top">
+        <div class="badge-ic">${a.ic}</div>
+        <div>
+          <div class="badge-nm">${a.name}</div>
+          <div class="badge-cat">${catNames[a.cat]}</div>
+        </div>
+      </div>
+      <div class="badge-desc">${a.desc}</div>
+      ${progHtml}
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function renderProfile() {
+  const idx = getLevelIndex(state.xp);
+  const next = LEVELS[idx + 1];
+  const base = LEVELS[idx].xp;
+  const pct = next ? Math.min(100, Math.round(((state.xp - base) / (next.xp - base)) * 100)) : 100;
+
+  document.getElementById("profLevelName").textContent = LEVELS[idx].name;
+  document.getElementById("profLevelNum").textContent = idx + 1;
+  document.getElementById("profLevelBar").style.width = pct + "%";
+  document.getElementById("profXpNext").textContent = next ? `${state.xp} / ${next.xp} XP` : `${state.xp} XP (Nível Máximo)`;
+
+  document.getElementById("nameInput").value = state.name;
+  document.getElementById("stBestTime").textContent = state.bestTime.toFixed(1) + "s";
+  document.getElementById("stDodged").textContent = state.totalDodged;
+  document.getElementById("stNear").textContent = state.totalNearMiss;
+  document.getElementById("stKills").textContent = state.totalKills;
+  document.getElementById("stGiants").textContent = state.totalGiants;
+  document.getElementById("stGames").textContent = state.totalGames;
+  document.getElementById("stLearnStreak").textContent = state.bestLearnStreak;
+  const pctLearn = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+  document.getElementById("stLearnPct").textContent = pctLearn + "%";
+
+  const perfWrap = document.getElementById("perfByModule");
+  perfWrap.innerHTML = "";
+  Object.keys(MODULES).forEach(key => {
+    const m = MODULES[key];
+    const p = state.perModule[key] || { correct: 0, total: 0 };
+    const pctM = p.total ? Math.round((p.correct / p.total) * 100) : 0;
+    const row = document.createElement("div");
+    row.style.marginBottom = "12px";
+    row.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+        <span>${m.icon} ${m.name}</span>
+        <span style="color:var(--text-3)">${p.correct}/${p.total} (${pctM}%)</span>
+      </div>
+      <div class="progress"><div style="width:${pctM}%"></div></div>
+    `;
+    perfWrap.appendChild(row);
+  });
+}
+
+function saveName() {
+  const v = document.getElementById("nameInput").value.trim();
+  if (v) {
+    state.name = v;
+    saveState();
+    showToast("✅ Nome do piloto atualizado!");
+  }
+}
+
+function openResetModal() { document.getElementById("resetModal").classList.add("open"); }
+function closeResetModal() { document.getElementById("resetModal").classList.remove("open"); }
+function confirmReset() {
+  state = defaultState();
+  saveState();
+  closeResetModal();
+  renderHeader();
+  renderProfile();
+  showToast("🔄 Progresso reiniciado.");
+}
+
+/* ==========================================================================
+   5. JOGO PRINCIPAL DE ASTEROIDES (CANVAS 60FPS)
+   ========================================================================== */
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const game = {
+  w: 800, h: 520,
+  running: false,
+  paused: false,
+  autoFire: false,
+  mouseDown: false,
+  keys: {},
+  ship: { x: 400, y: 260, vx: 0, vy: 0, r: 10 },
+  stars: [],
+  asteroids: [],
+  bullets: [],
+  particles: [],
+  floats: [],
+  capsules: [],
+  elapsed: 0,
+  lastFrame: 0,
+  lastShot: 0,
+  lastSpawn: 0,
+  nextCapsuleAt: 13000,
+  shotsFired: 0,
+  runDodged: 0,
+  runNear: 0,
+  runKills: 0,
+  runCapsules: 0,
+  reviveUsed: false,
+  // Power-ups & invulnerabilidade
+  shield: false,
+  tripleUntil: 0,
+  slowUntil: 0,
+  invulnUntil: 0,
+  animId: null
+};
+
+function initStars() {
+  game.stars = [];
+  for (let i = 0; i < 85; i++) {
+    const layer = i < 50 ? 1 : 2;
+    game.stars.push({
+      x: Math.random() * game.w,
+      y: Math.random() * game.h,
+      s: layer === 1 ? 1.1 : 2,
+      sp: layer === 1 ? 18 : 42,
+      a: layer === 1 ? 0.35 : 0.75
+    });
+  }
+}
+
+function resizeCanvas() {
+  const wrap = document.getElementById("canvasWrap");
+  const rect = wrap.getBoundingClientRect();
+  if (rect.width <= 0) return;
+  game.w = canvas.width = Math.floor(rect.width);
+  game.h = canvas.height = Math.floor(rect.height);
+  if (!game.running) {
+    game.ship.x = game.w / 2;
+    game.ship.y = game.h / 2;
+  }
+  initStars();
+}
+window.addEventListener("resize", resizeCanvas);
+
+// Controles: Mouse, Touch, Teclado
+function setShipFromClient(clientX, clientY) {
+  const r = canvas.getBoundingClientRect();
+  game.ship.x = Math.max(14, Math.min(game.w - 14, clientX - r.left));
+  game.ship.y = Math.max(14, Math.min(game.h - 14, clientY - r.top));
+}
+
+canvas.addEventListener("mousemove", e => {
+  if (game.running && !game.paused) setShipFromClient(e.clientX, e.clientY);
+});
+canvas.addEventListener("mousedown", () => { game.mouseDown = true; tryShoot(); });
+window.addEventListener("mouseup", () => { game.mouseDown = false; });
+
+canvas.addEventListener("touchstart", e => {
+  if (!game.running || game.paused) return;
+  e.preventDefault();
+  const t = e.touches[0];
+  setShipFromClient(t.clientX, t.clientY);
+  tryShoot();
+}, { passive: false });
+
+canvas.addEventListener("touchmove", e => {
+  if (!game.running || game.paused) return;
+  e.preventDefault();
+  const t = e.touches[0];
+  setShipFromClient(t.clientX, t.clientY);
+}, { passive: false });
+
+window.addEventListener("keydown", e => {
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", " "].includes(e.key) && game.running && !game.paused) {
+    e.preventDefault();
+  }
+  game.keys[e.key.toLowerCase()] = true;
+  if (e.code === "Space" && game.running && !game.paused) tryShoot();
+  if (e.key === "Escape" && game.running) togglePause();
+});
+window.addEventListener("keyup", e => {
+  game.keys[e.key.toLowerCase()] = false;
+});
+
+function toggleAutoFire() {
+  game.autoFire = !game.autoFire;
+  const label = "Tiro Auto: " + (game.autoFire ? "ON" : "OFF");
+  const b1 = document.getElementById("hudAutoFireBtn");
+  const b2 = document.getElementById("startAutoFireBtn");
+  b1.textContent = label;
+  b2.textContent = label;
+  b1.classList.toggle("active", game.autoFire);
+}
+
+function tryShoot() {
+  if (!game.running || game.paused) return;
+  const now = performance.now();
+  if (now - game.lastShot < 185) return;
+  game.lastShot = now;
+  game.shotsFired++;
+  playSfx("shoot");
+
+  const isTriple = game.elapsed < game.tripleUntil;
+  if (isTriple) {
+    game.bullets.push({ x: game.ship.x, y: game.ship.y - 12, vx: 0, vy: -580 });
+    game.bullets.push({ x: game.ship.x - 6, y: game.ship.y - 8, vx: -130, vy: -560 });
+    game.bullets.push({ x: game.ship.x + 6, y: game.ship.y - 8, vx: 130, vy: -560 });
+  } else {
+    game.bullets.push({ x: game.ship.x, y: game.ship.y - 12, vx: 0, vy: -580 });
+  }
+}
+
+function createPolygon(r, verts) {
+  const pts = [];
+  for (let i = 0; i < verts; i++) {
+    const a = (i / verts) * Math.PI * 2;
+    const d = r * (0.72 + Math.random() * 0.35);
+    pts.push([Math.cos(a) * d, Math.sin(a) * d]);
+  }
+  return pts;
+}
+
+function spawnAsteroid(custom) {
+  const sec = game.elapsed / 1000;
+  let kind = "normal";
+  if (custom && custom.kind) {
+    kind = custom.kind;
+  } else {
+    const roll = Math.random();
+    if (sec > 8 && roll < 0.16) kind = "giant";
+    else if (sec > 4 && roll < 0.38) kind = "fast";
+  }
+
+  let r = 14 + Math.random() * 11;
+  let hp = 1;
+  let baseSpeed = 95 + Math.min(180, sec * 3.2) + Math.random() * 65;
+
+  if (kind === "fast") {
+    r = 10 + Math.random() * 5;
+    baseSpeed *= 1.55;
+  } else if (kind === "giant") {
+    r = 28 + Math.random() * 8;
+    hp = 3;
+    baseSpeed *= 0.65;
+  } else if (kind === "mini") {
+    r = 11;
+    baseSpeed *= 1.15;
+  }
+
+  let x, y, vx, vy;
+  if (custom && custom.x !== undefined) {
+    x = custom.x; y = custom.y;
+    const ang = Math.random() * Math.PI * 2;
+    vx = Math.cos(ang) * baseSpeed;
+    vy = Math.sin(ang) * baseSpeed;
+  } else {
+    const side = Math.floor(Math.random() * 4);
+    const spread = (Math.random() - 0.5) * 0.85;
+    if (side === 0) { x = Math.random() * game.w; y = -r - 8; vx = Math.sin(spread) * baseSpeed; vy = Math.cos(spread) * baseSpeed; }
+    else if (side === 1) { x = game.w + r + 8; y = Math.random() * game.h; vx = -Math.cos(spread) * baseSpeed; vy = Math.sin(spread) * baseSpeed; }
+    else if (side === 2) { x = Math.random() * game.w; y = game.h + r + 8; vx = Math.sin(spread) * baseSpeed; vy = -Math.cos(spread) * baseSpeed; }
+    else { x = -r - 8; y = Math.random() * game.h; vx = Math.cos(spread) * baseSpeed; vy = Math.sin(spread) * baseSpeed; }
+  }
+
+  game.asteroids.push({
+    kind, x, y, vx, vy, r, hp, maxHp: hp,
+    pts: createPolygon(r, kind === "giant" ? 10 : 8),
+    rot: 0, drot: (Math.random() - 0.5) * 2.2,
+    nearChecked: false
+  });
+}
+
+function spawnCapsule() {
+  const fromLeft = Math.random() < 0.5;
+  game.capsules.push({
+    x: fromLeft ? -24 : game.w + 24,
+    y: 70 + Math.random() * (game.h - 140),
+    vx: fromLeft ? 58 : -58,
+    vy: (Math.random() - 0.5) * 22,
+    r: 18,
+    phase: 0
+  });
+}
+
+function spawnParticles(x, y, color, count) {
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 40 + Math.random() * 140;
+    game.particles.push({
+      x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      life: 1, size: 2 + Math.random() * 3, color
+    });
+  }
+}
+
+function addFloatText(x, y, text, color) {
+  game.floats.push({ x, y, text, color, life: 1 });
+}
+
+function startGame() {
+  resizeCanvas();
+  game.running = true;
+  game.paused = false;
+  game.asteroids = [];
+  game.bullets = [];
+  game.particles = [];
+  game.floats = [];
+  game.capsules = [];
+  game.elapsed = 0;
+  game.lastFrame = performance.now();
+  game.lastSpawn = 0;
+  game.nextCapsuleAt = 12000 + Math.random() * 4000;
+  game.shotsFired = 0;
+  game.runDodged = 0;
+  game.runNear = 0;
+  game.runKills = 0;
+  game.runCapsules = 0;
+  game.reviveUsed = false;
+  game.shield = false;
+  game.tripleUntil = 0;
+  game.slowUntil = 0;
+  game.invulnUntil = 1200;
+  game.ship.x = game.w / 2;
+  game.ship.y = game.h / 2;
+
+  document.getElementById("overlayStart").classList.add("hidden");
+  document.getElementById("overlayPause").classList.add("hidden");
+  document.getElementById("overlayOver").classList.add("hidden");
+  document.getElementById("gameHud").style.display = "flex";
+  document.getElementById("hudBest").textContent = state.bestTime.toFixed(1) + "s";
+  canvas.classList.add("playing");
+
+  if (game.animId) cancelAnimationFrame(game.animId);
+  game.animId = requestAnimationFrame(gameLoop);
+}
+
+function togglePause(forcePause) {
+  if (!game.running) return;
+  game.paused = forcePause !== undefined ? forcePause : !game.paused;
+  document.getElementById("overlayPause").classList.toggle("hidden", !game.paused);
+  canvas.classList.toggle("playing", !game.paused);
+  if (!game.paused) {
+    game.lastFrame = performance.now();
+    game.animId = requestAnimationFrame(gameLoop);
+  }
+}
+
+function gameLoop(now) {
+  if (!game.running || game.paused) return;
+  const dt = Math.min(0.05, (now - game.lastFrame) / 1000);
+  game.lastFrame = now;
+  game.elapsed += dt * 1000;
+
+  updateGame(dt);
+  drawGame();
+
+  game.animId = requestAnimationFrame(gameLoop);
+}
+
+function updateGame(dt) {
+  const sec = game.elapsed / 1000;
+
+  // Movimento por teclado (WASD / Setas)
+  const kSpeed = 340;
+  let kx = 0, ky = 0;
+  if (game.keys["w"] || game.keys["arrowup"]) ky -= 1;
+  if (game.keys["s"] || game.keys["arrowdown"]) ky += 1;
+  if (game.keys["a"] || game.keys["arrowleft"]) kx -= 1;
+  if (game.keys["d"] || game.keys["arrowright"]) kx += 1;
+  if (kx || ky) {
+    const len = Math.hypot(kx, ky);
+    game.ship.x = Math.max(14, Math.min(game.w - 14, game.ship.x + (kx / len) * kSpeed * dt));
+    game.ship.y = Math.max(14, Math.min(game.h - 14, game.ship.y + (ky / len) * kSpeed * dt));
+  }
+
+  // Tiro contínuo
+  if (game.autoFire || game.mouseDown || game.keys[" "]) {
+    tryShoot();
+  }
+
+  // Conquistas de tempo em voo
+  if (sec >= 30 && game.shotsFired === 0) unlockBadge("ghost30");
+  if (sec >= 60) unlockBadge("survive60");
+
+  // Estrelas
+  const slowFactor = game.elapsed < game.slowUntil ? 0.5 : 1;
+  for (const s of game.stars) {
+    s.y += s.sp * slowFactor * dt;
+    if (s.y > game.h) { s.y = 0; s.x = Math.random() * game.w; }
+  }
+
+  // Spawn de asteroides
+  const spawnMs = Math.max(260, 880 - sec * 11);
+  if (game.elapsed - game.lastSpawn > spawnMs) {
+    spawnAsteroid();
+    game.lastSpawn = game.elapsed;
+  }
+
+  // Spawn de cápsulas de conhecimento (opcionais)
+  if (game.elapsed >= game.nextCapsuleAt) {
+    spawnCapsule();
+    game.nextCapsuleAt = game.elapsed + 12000 + Math.random() * 4000;
+  }
+
+  // Atualizar cápsulas
+  for (let i = game.capsules.length - 1; i >= 0; i--) {
+    const c = game.capsules[i];
+    c.x += c.vx * dt;
+    c.y += c.vy * dt;
+    c.phase += dt * 4;
+    if (c.x < -50 || c.x > game.w + 50) { game.capsules.splice(i, 1); continue; }
+    const dist = Math.hypot(game.ship.x - c.x, game.ship.y - c.y);
+    if (dist < c.r + game.ship.r + 4) {
+      game.capsules.splice(i, 1);
+      playSfx("capsule");
+      openCapsuleQuiz();
+      return;
+    }
+  }
+
+  // Atualizar projéteis
+  for (let i = game.bullets.length - 1; i >= 0; i--) {
+    const b = game.bullets[i];
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    if (b.x < -10 || b.x > game.w + 10 || b.y < -10 || b.y > game.h + 10) {
+      game.bullets.splice(i, 1);
+      continue;
+    }
+    let hit = false;
+    for (let j = game.asteroids.length - 1; j >= 0; j--) {
+      const a = game.asteroids[j];
+      if (Math.hypot(b.x - a.x, b.y - a.y) < a.r + 4) {
+        a.hp--;
+        game.bullets.splice(i, 1);
+        hit = true;
+        if (a.hp <= 0) {
+          destroyAsteroid(j);
+        } else {
+          playSfx("hit");
+          spawnParticles(b.x, b.y, "#f0b454", 5);
+        }
+        break;
+      }
+    }
+    if (hit) continue;
+  }
+
+  // Atualizar asteroides
+  const invuln = game.elapsed < game.invulnUntil;
+  for (let i = game.asteroids.length - 1; i >= 0; i--) {
+    const a = game.asteroids[i];
+    a.x += a.vx * slowFactor * dt;
+    a.y += a.vy * slowFactor * dt;
+    a.rot += a.drot * slowFactor * dt;
+
+    // Saiu da tela = Asteroide Desviado!
+    if (a.x < -75 || a.x > game.w + 75 || a.y < -75 || a.y > game.h + 75) {
+      game.asteroids.splice(i, 1);
+      game.runDodged++;
+      state.totalDodged++;
+      if (state.totalDodged === 25) unlockBadge("dodge25");
+      if (state.totalDodged === 150) unlockBadge("dodge150");
+      continue;
+    }
+
+    const dist = Math.hypot(game.ship.x - a.x, game.ship.y - a.y);
+
+    // Colisão
+    if (!invuln && dist < a.r + game.ship.r - 2) {
+      if (game.shield) {
+        game.shield = false;
+        game.invulnUntil = game.elapsed + 1400;
+        playSfx("pulse");
+        spawnParticles(game.ship.x, game.ship.y, "#38bdf8", 22);
+        addFloatText(game.ship.x, game.ship.y - 18, "🛡️ Escudo Ativado!", "#38bdf8");
+        // Explode asteroides próximos
+        for (let k = game.asteroids.length - 1; k >= 0; k--) {
+          if (Math.hypot(game.ship.x - game.asteroids[k].x, game.ship.y - game.asteroids[k].y) < 130) {
+            destroyAsteroid(k);
+          }
+        }
+        break;
+      } else {
+        handleCrash();
+        return;
+      }
+    }
+
+    // Raspão (Near-Miss)
+    if (!invuln && !a.nearChecked && dist < a.r + 28) {
+      a.nearChecked = true;
+      game.runNear++;
+      state.totalNearMiss++;
+      playSfx("near");
+      spawnParticles(game.ship.x, game.ship.y, "#38bdf8", 8);
+      addFloatText(game.ship.x, game.ship.y - 16, "+Raspão!", "#38bdf8");
+      if (game.runNear >= 5) unlockBadge("near5run");
+      if (state.totalNearMiss >= 25) unlockBadge("near25");
+    }
+  }
+
+  // Partículas
+  for (let i = game.particles.length - 1; i >= 0; i--) {
+    const p = game.particles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= dt * 2.2;
+    if (p.life <= 0) game.particles.splice(i, 1);
+  }
+
+  // Textos flutuantes
+  for (let i = game.floats.length - 1; i >= 0; i--) {
+    const f = game.floats[i];
+    f.y -= 36 * dt;
+    f.life -= dt * 1.4;
+    if (f.life <= 0) game.floats.splice(i, 1);
+  }
+
+  // Atualizar HUD
+  document.getElementById("hudTime").textContent = sec.toFixed(1) + "s";
+  document.getElementById("hudDodged").textContent = game.runDodged;
+  document.getElementById("hudNear").textContent = game.runNear;
+  document.getElementById("hudKills").textContent = game.runKills;
+  renderPowerupHud();
+}
+
+function destroyAsteroid(idx) {
+  const a = game.asteroids[idx];
+  if (!a) return;
+  game.asteroids.splice(idx, 1);
+  game.runKills++;
+  state.totalKills++;
+  playSfx("hit");
+  const color = a.kind === "giant" ? "#c084fc" : a.kind === "fast" ? "#f0b454" : "#ff6b6f";
+  spawnParticles(a.x, a.y, color, a.kind === "giant" ? 18 : 10);
+
+  if (a.kind === "giant") {
+    state.totalGiants++;
+    if (state.totalGiants >= 5) unlockBadge("giants5");
+    spawnAsteroid({ kind: "mini", x: a.x - 8, y: a.y });
+    spawnAsteroid({ kind: "mini", x: a.x + 8, y: a.y });
+  }
+  if (game.runKills >= 25) unlockBadge("kills25run");
+}
+
+function renderPowerupHud() {
+  const wrap = document.getElementById("powerupHud");
+  let html = "";
+  if (game.shield) {
+    html += `<div class="pu-badge" style="border-color:var(--good)">🛡️ Escudo Ativo</div>`;
+  }
+  if (game.elapsed < game.tripleUntil) {
+    const pct = Math.max(0, ((game.tripleUntil - game.elapsed) / 8000) * 100);
+    html += `<div class="pu-badge">🔱 Triplo <div class="pu-bar"><div style="width:${pct}%"></div></div></div>`;
+  }
+  if (game.elapsed < game.slowUntil) {
+    const pct = Math.max(0, ((game.slowUntil - game.elapsed) / 7000) * 100);
+    html += `<div class="pu-badge" style="border-color:var(--brand)">❄️ Slow-Mo <div class="pu-bar"><div style="width:${pct}%;background:var(--brand)"></div></div></div>`;
+  }
+  wrap.innerHTML = html;
+}
+
+function drawGame() {
+  ctx.fillStyle = "#070912";
+  ctx.fillRect(0, 0, game.w, game.h);
+
+  // Estrelas
+  for (const s of game.stars) {
+    ctx.fillStyle = `rgba(220, 230, 255, ${s.a})`;
+    ctx.fillRect(s.x, s.y, s.s, s.s);
+  }
+
+  // Cápsulas de Conhecimento
+  for (const c of game.capsules) {
+    const pulse = 1 + Math.sin(c.phase) * 0.12;
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.beginPath();
+    ctx.arc(0, 0, c.r * pulse, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(56, 189, 248, 0.2)";
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2;
+    ctx.shadowColor = "#38bdf8";
+    ctx.shadowBlur = 14;
+    ctx.fill();
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.font = "16px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("📘", 0, 1);
+    ctx.restore();
+  }
+
+  // Partículas
+  for (const p of game.particles) {
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // Projéteis
+  for (const b of game.bullets) {
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffe066";
+    ctx.shadowColor = "#ffe066";
+    ctx.shadowBlur = 8;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  // Asteroides
+  for (const a of game.asteroids) {
+    ctx.save();
+    ctx.translate(a.x, a.y);
+    ctx.rotate(a.rot);
+    ctx.beginPath();
+    ctx.moveTo(a.pts[0][0], a.pts[0][1]);
+    for (let j = 1; j < a.pts.length; j++) ctx.lineTo(a.pts[j][0], a.pts[j][1]);
+    ctx.closePath();
+
+    if (a.kind === "giant") {
+      ctx.fillStyle = "#32183a";
+      ctx.strokeStyle = "#c084fc";
+      ctx.lineWidth = 2.8;
+    } else if (a.kind === "fast") {
+      ctx.fillStyle = "#3d2614";
+      ctx.strokeStyle = "#f0b454";
+      ctx.lineWidth = 1.8;
+    } else {
+      ctx.fillStyle = "#381c22";
+      ctx.strokeStyle = "#ff6b6f";
+      ctx.lineWidth = 1.8;
+    }
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Barra de vida do asteroide gigante
+    if (a.kind === "giant" && a.hp < a.maxHp) {
+      const bw = 34;
+      ctx.fillStyle = "rgba(0,0,0,0.6)";
+      ctx.fillRect(a.x - bw / 2, a.y - a.r - 10, bw, 4);
+      ctx.fillStyle = "#c084fc";
+      ctx.fillRect(a.x - bw / 2, a.y - a.r - 10, bw * (a.hp / a.maxHp), 4);
+    }
+  }
+
+  // Nave
+  const invuln = game.elapsed < game.invulnUntil;
+  const blink = invuln && Math.floor(game.elapsed / 90) % 2 === 0;
+  if (!blink) {
+    ctx.save();
+    ctx.translate(game.ship.x, game.ship.y);
+    if (game.shield || invuln) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.strokeStyle = game.shield ? "#2ecc93" : "rgba(56, 189, 248, 0.7)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(0, -13);
+    ctx.lineTo(9, 10);
+    ctx.lineTo(0, 5);
+    ctx.lineTo(-9, 10);
+    ctx.closePath();
+    ctx.fillStyle = "#8b7ff0";
+    ctx.shadowColor = "#8b7ff0";
+    ctx.shadowBlur = 14;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Textos flutuantes
+  for (const f of game.floats) {
+    ctx.globalAlpha = Math.max(0, f.life);
+    ctx.font = "700 13px Inter, sans-serif";
+    ctx.fillStyle = f.color;
+    ctx.textAlign = "center";
+    ctx.fillText(f.text, f.x, f.y);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function handleCrash() {
+  game.running = false;
+  cancelAnimationFrame(game.animId);
+  canvas.classList.remove("playing");
+  playSfx("bad");
+  spawnParticles(game.ship.x, game.ship.y, "#ff6b6f", 26);
+
+  const sec = game.elapsed / 1000;
+  const isNewBest = sec > state.bestTime;
+  if (isNewBest) state.bestTime = sec;
+  state.totalGames++;
+
+  const xpGain = Math.min(120, Math.floor(sec * 1.5) + Math.floor(game.runDodged * 0.4) + game.runNear * 3 + game.runKills);
+  state.xp += xpGain;
+  saveState();
+  checkAllBadges();
+  renderHeader();
+
+  document.getElementById("overTime").textContent = sec.toFixed(1) + "s";
+  document.getElementById("overDodged").textContent = game.runDodged;
+  document.getElementById("overNear").textContent = game.runNear;
+  document.getElementById("overKills").textContent = game.runKills;
+  document.getElementById("overXP").textContent = "+" + xpGain;
+  document.getElementById("overBest").textContent = state.bestTime.toFixed(1) + "s";
+  document.getElementById("overSubtitle").textContent = isNewBest ? "🎉 Novo recorde pessoal de sobrevivência!" : "Bom voo! Veja o resumo da sua missão:";
+  document.getElementById("reviveBtn").style.display = game.reviveUsed ? "none" : "inline-flex";
+  document.getElementById("overlayOver").classList.remove("hidden");
+}
+
+/* ==========================================================================
+   6. APRENDIZADO INTEGRADO EM VOO (CÁPSULA & SEGUNDA CHANCE)
+   ========================================================================== */
+let flightQuizMode = null; // 'capsule' | 'revive'
+let flightQuizData = null;
+
+function getRandomQuickQuestion() {
+  const pool = [];
+  Object.keys(MODULES).forEach(modKey => {
+    MODULES[modKey].questions.forEach(q => {
+      if (q.type === "mc" || q.type === "tf" || q.type === "find") {
+        pool.push({ modKey, q });
+      }
+    });
+  });
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function openCapsuleQuiz() {
+  game.paused = true;
+  flightQuizMode = "capsule";
+  openFlightQuizModal("📘 Cápsula de Conhecimento — Acerte para ganhar um Power-Up!", "capsule");
+}
+
+function openReviveQuiz() {
+  flightQuizMode = "revive";
+  openFlightQuizModal("🔧 Debugar Nave — Acerte para continuar o voo!", "revive");
+}
+
+function openFlightQuizModal(tagText, tagClass) {
+  flightQuizData = getRandomQuickQuestion();
+  const q = flightQuizData.q;
+
+  const tag = document.getElementById("fqTag");
+  tag.textContent = tagText;
+  tag.className = "modal-tag " + tagClass;
+
+  document.getElementById("fqText").textContent = q.q;
+  document.getElementById("fqFeedback").innerHTML = "";
+  document.getElementById("fqReward").innerHTML = "";
+  document.getElementById("fqActions").style.display = "none";
+
+  const optsWrap = document.getElementById("fqOpts");
+  optsWrap.innerHTML = "";
+  q.opts.forEach((txt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.textContent = txt;
+    btn.onclick = () => answerFlightQuiz(i);
+    optsWrap.appendChild(btn);
+  });
+
+  document.getElementById("flightQuizModal").classList.add("open");
+}
+
+function answerFlightQuiz(idx) {
+  const { modKey, q } = flightQuizData;
+  const correct = idx === q.correct;
+  const btns = document.querySelectorAll("#fqOpts .opt");
+  btns.forEach((b, i) => {
+    b.classList.add("disabled");
+    if (i === q.correct) b.classList.add("correct");
+    else if (i === idx) b.classList.add("incorrect");
+  });
+
+  // Atualiza estatísticas de aprendizado
+  state.totalAnswered++;
+  state.perModule[modKey].total++;
+  if (correct) {
+    state.totalCorrect++;
+    state.perModule[modKey].correct++;
+    state.learnStreak++;
+    state.bestLearnStreak = Math.max(state.bestLearnStreak, state.learnStreak);
+    state.xp += 15;
+    playSfx("good");
+    document.getElementById("fqFeedback").innerHTML = `<div class="feedback good"><b>✅ Correto! +15 XP</b>${q.exp}</div>`;
+
+    if (flightQuizMode === "capsule") {
+      game.runCapsules++;
+      if (game.runCapsules >= 3) unlockBadge("capsules3");
+      const pu = POWERUPS[Math.floor(Math.random() * POWERUPS.length)];
+      applyPowerup(pu.id);
+      document.getElementById("fqReward").innerHTML = `
+        <div class="powerup-reward">
+          <div class="ic">${pu.ic}</div>
+          <div><div style="font-weight:800;font-size:14px">${pu.name}</div><div style="font-size:12px;color:var(--text-2)">${pu.desc}</div></div>
+        </div>
+      `;
+      document.getElementById("fqContinueBtn").textContent = "🚀 Retomar Voo";
+    } else if (flightQuizMode === "revive") {
+      game.reviveUsed = true;
+      unlockBadge("hotfix");
+      document.getElementById("fqReward").innerHTML = `
+        <div class="powerup-reward" style="border-color:var(--good)">
+          <div class="ic">🔧</div>
+          <div><div style="font-weight:800;font-size:14px">Nave Reparada!</div><div style="font-size:12px;color:var(--text-2)">Você voltará ao centro com 2.5s de invulnerabilidade.</div></div>
+        </div>
+      `;
+      document.getElementById("fqContinueBtn").textContent = "🚀 Continuar Voo!";
+    }
+  } else {
+    state.learnStreak = 0;
+    playSfx("bad");
+    document.getElementById("fqFeedback").innerHTML = `<div class="feedback bad"><b>❌ Não foi dessa vez</b>${q.exp}</div>`;
+    if (flightQuizMode === "revive") {
+      game.reviveUsed = true;
+      document.getElementById("reviveBtn").style.display = "none";
+      document.getElementById("fqContinueBtn").textContent = "Voltar ao Resumo";
+    } else {
+      document.getElementById("fqContinueBtn").textContent = "🚀 Retomar Voo (sem punição)";
+    }
+  }
+
+  saveState();
+  checkAllBadges();
+  renderHeader();
+  document.getElementById("fqActions").style.display = "flex";
+}
+
+function applyPowerup(id) {
+  if (id === "shield") {
+    game.shield = true;
+  } else if (id === "triple") {
+    game.tripleUntil = game.elapsed + 8000;
+  } else if (id === "slowmo") {
+    game.slowUntil = game.elapsed + 7000;
+  } else if (id === "pulse") {
+    playSfx("pulse");
+    for (let i = game.asteroids.length - 1; i >= 0; i--) {
+      destroyAsteroid(i);
+    }
+  }
+}
+
+function closeFlightQuiz() {
+  document.getElementById("flightQuizModal").classList.remove("open");
+  if (flightQuizMode === "capsule") {
+    game.invulnUntil = game.elapsed + 2000;
+    game.paused = false;
+    game.lastFrame = performance.now();
+    game.animId = requestAnimationFrame(gameLoop);
+  } else if (flightQuizMode === "revive") {
+    const revBtnText = document.getElementById("fqContinueBtn").textContent;
+    if (revBtnText.includes("Continuar")) {
+      // Revive a nave
+      document.getElementById("overlayOver").classList.add("hidden");
+      game.ship.x = game.w / 2;
+      game.ship.y = game.h / 2;
+      game.invulnUntil = game.elapsed + 2500;
+      // Limpa asteroides muito próximos do centro
+      game.asteroids = game.asteroids.filter(a => Math.hypot(a.x - game.ship.x, a.y - game.ship.y) > 150);
+      game.running = true;
+      game.paused = false;
+      canvas.classList.add("playing");
+      game.lastFrame = performance.now();
+      game.animId = requestAnimationFrame(gameLoop);
+    }
+  }
+}
+
+/* ==========================================================================
+   7. ABA ESTUDO EXTRA (MÓDULOS COMPLETOS)
+   ========================================================================== */
+let curModKey = null, curMode = null, sQs = [], sIdx = 0, sCorrect = 0, sXP = 0, sBestStreak = 0, sCurStreak = 0, sTimer = null, sAnswered = false;
+
+function shuffle(arr) {
+  return arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+}
+
+function showStudyHome() {
+  clearInterval(sTimer);
+  document.getElementById("studyHome").style.display = "block";
+  document.getElementById("studyMode").style.display = "none";
+  document.getElementById("studySession").style.display = "none";
+  document.getElementById("studyResult").style.display = "none";
+}
+
+function renderModules() {
+  const wrap = document.getElementById("modulesList");
+  wrap.innerHTML = "";
+  Object.keys(MODULES).forEach(key => {
+    const m = MODULES[key];
+    const p = state.perModule[key] || { correct: 0, total: 0 };
+    const pct = p.total ? Math.round((p.correct / p.total) * 100) : 0;
+    const div = document.createElement("div");
+    div.className = "card mod-card";
+    div.onclick = () => openStudyModule(key);
+    div.innerHTML = `
+      <div class="icon">${m.icon}</div>
+      <h2>${m.name}</h2>
+      <p class="sub">${m.desc}</p>
+      <div class="progress"><div style="width:${pct}%"></div></div>
+      <span class="tag">${pct}% de aproveitamento</span>
+    `;
+    wrap.appendChild(div);
+  });
+}
+
+function openStudyModule(key) {
+  curModKey = key;
+  const m = MODULES[key];
+  document.getElementById("modTitle").textContent = `${m.icon} ${m.name}`;
+  document.getElementById("modDesc").textContent = m.desc;
+  document.getElementById("studyHome").style.display = "none";
+  document.getElementById("studyMode").style.display = "block";
+}
+
+function startStudySession(mode) {
+  curMode = mode;
+  const all = MODULES[curModKey].questions;
+  sQs = shuffle(all).slice(0, mode === "challenge" ? Math.min(6, all.length) : all.length);
+  sIdx = 0; sCorrect = 0; sXP = 0; sBestStreak = 0; sCurStreak = 0;
+  document.getElementById("studyMode").style.display = "none";
+  document.getElementById("studyResult").style.display = "none";
+  document.getElementById("studySession").style.display = "block";
+  renderStudyQuestion();
+}
+
+function retryStudySession() { startStudySession(curMode); }
+function exitStudySession() { clearInterval(sTimer); openStudyModule(curModKey); document.getElementById("studySession").style.display = "none"; }
+
+function renderStudyQuestion() {
+  sAnswered = false;
+  clearInterval(sTimer);
+  const q = sQs[sIdx];
+  const baseXP = q.diff >= 3 ? 20 : 10;
+  document.getElementById("qProgress").textContent = `Questão ${sIdx + 1} de ${sQs.length}`;
+  document.getElementById("qXpTag").textContent = `+${baseXP} XP`;
+  document.getElementById("qText").textContent = q.q;
+  document.getElementById("qFeedback").innerHTML = "";
+  document.getElementById("qSubmitBtn").style.display = "none";
+  document.getElementById("qNextBtn").style.display = "none";
+
+  const body = document.getElementById("qBody");
+  body.innerHTML = "";
+
+  if (q.type === "mc" || q.type === "tf" || q.type === "find") {
+    q.opts.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = opt;
+      b.onclick = () => selectStudyMC(i);
+      body.appendChild(b);
+    });
+  } else if (q.type === "order") {
+    const list = shuffle(q.steps.map((s, i) => ({ s, i })));
+    const container = document.createElement("div");
+    container.className = "drop";
+    container.id = "orderList";
+    list.forEach(item => {
+      const d = document.createElement("div");
+      d.className = "step";
+      d.draggable = true;
+      d.dataset.idx = item.i;
+      const spanTxt = document.createElement("span");
+      spanTxt.textContent = item.s;
+      const btns = document.createElement("span");
+      const up = document.createElement("button");
+      up.textContent = "↑"; up.className = "btn secondary sm"; up.style.marginRight = "4px";
+      up.onclick = e => { e.stopPropagation(); const prev = d.previousElementSibling; if (prev) container.insertBefore(d, prev); };
+      const down = document.createElement("button");
+      down.textContent = "↓"; down.className = "btn secondary sm";
+      down.onclick = e => { e.stopPropagation(); const next = d.nextElementSibling; if (next) container.insertBefore(next, d); };
+      btns.appendChild(up); btns.appendChild(down);
+      d.appendChild(spanTxt); d.appendChild(btns);
+      container.appendChild(d);
+    });
+    body.appendChild(container);
+    enableDrag(container);
+    const subBtn = document.getElementById("qSubmitBtn");
+    subBtn.style.display = "inline-flex";
+    subBtn.onclick = () => submitStudyOrder(q);
+  } else if (q.type === "match") {
+    q.pairs.forEach((p, i) => {
+      const row = document.createElement("div");
+      row.className = "match-row";
+      const lbl = document.createElement("div");
+      lbl.style.flex = "1"; lbl.style.fontSize = "13px"; lbl.textContent = p.left;
+      const sel = document.createElement("select");
+      sel.id = "match" + i;
+      sel.innerHTML = '<option value="">Selecione...</option>' + shuffle(q.pairs.map(x => x.right)).map(r => `<option value="${r.replace(/"/g, "&quot;")}">${r}</option>`).join("");
+      row.appendChild(lbl); row.appendChild(sel);
+      body.appendChild(row);
+    });
+    const subBtn = document.getElementById("qSubmitBtn");
+    subBtn.style.display = "inline-flex";
+    subBtn.onclick = () => submitStudyMatch(q);
+  }
+
+  const timerWrap = document.getElementById("timerWrap");
+  if (curMode === "challenge") {
+    timerWrap.style.display = "block";
+    let left = q.diff >= 3 ? 25 : q.diff === 2 ? 20 : 15;
+    const total = left;
+    document.getElementById("timerFill").style.width = "100%";
+    sTimer = setInterval(() => {
+      left -= 0.2;
+      document.getElementById("timerFill").style.width = Math.max(0, (left / total) * 100) + "%";
+      if (left <= 0) { clearInterval(sTimer); if (!sAnswered) gradeStudy(false, q, true); }
+    }, 200);
+  } else {
+    timerWrap.style.display = "none";
+  }
+}
+
+function enableDrag(container) {
+  let dragEl = null;
+  container.querySelectorAll(".step").forEach(el => {
+    el.addEventListener("dragstart", () => { dragEl = el; setTimeout(() => el.style.opacity = "0.4", 0); });
+    el.addEventListener("dragend", () => { el.style.opacity = "1"; });
+    el.addEventListener("dragover", e => {
+      e.preventDefault();
+      const els = [...container.querySelectorAll('.step:not([style*="opacity: 0.4"])')];
+      const after = els.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = e.clientY - box.top - box.height / 2;
+        return (offset < 0 && offset > closest.offset) ? { offset, element: child } : closest;
+      }, { offset: -Infinity }).element;
+      if (after == null) container.appendChild(dragEl);
+      else container.insertBefore(dragEl, after);
+    });
+  });
+}
+
+function selectStudyMC(i) {
+  if (sAnswered) return;
+  const q = sQs[sIdx];
+  document.querySelectorAll("#qBody .opt").forEach((o, idx) => {
+    o.classList.add("disabled");
+    if (idx === q.correct) o.classList.add("correct");
+    else if (idx === i) o.classList.add("incorrect");
+  });
+  gradeStudy(i === q.correct, q, false);
+}
+
+function submitStudyOrder(q) {
+  if (sAnswered) return;
+  const order = [...document.querySelectorAll("#orderList .step")].map(e => parseInt(e.dataset.idx, 10));
+  document.getElementById("qSubmitBtn").style.display = "none";
+  gradeStudy(JSON.stringify(order) === JSON.stringify(q.correctOrder), q, false);
+}
+
+function submitStudyMatch(q) {
+  if (sAnswered) return;
+  let ok = true;
+  q.pairs.forEach((p, i) => { if (document.getElementById("match" + i).value !== p.right) ok = false; });
+  document.getElementById("qSubmitBtn").style.display = "none";
+  gradeStudy(ok, q, false);
+}
+
+function gradeStudy(correct, q, timedOut) {
+  sAnswered = true;
+  clearInterval(sTimer);
+  const baseXP = q.diff >= 3 ? 20 : 10;
+  state.totalAnswered++;
+  state.perModule[curModKey].total++;
+
+  if (correct) {
+    state.totalCorrect++;
+    state.perModule[curModKey].correct++;
+    sCorrect++;
+    sCurStreak++;
+    sBestStreak = Math.max(sBestStreak, sCurStreak);
+    state.learnStreak++;
+    state.bestLearnStreak = Math.max(state.bestLearnStreak, state.learnStreak);
+    const bonus = sCurStreak >= 5 ? 5 : 0;
+    const gained = baseXP + bonus;
+    state.xp += gained;
+    sXP += gained;
+    playSfx("good");
+    document.getElementById("qFeedback").innerHTML = `<div class="feedback good"><b>✅ Correto! +${gained} XP</b>${q.exp}</div>`;
+  } else {
+    sCurStreak = 0;
+    state.learnStreak = 0;
+    playSfx("bad");
+    document.getElementById("qFeedback").innerHTML = `<div class="feedback bad"><b>${timedOut ? "⏱️ Tempo esgotado" : "❌ Não foi dessa vez"}</b>${q.exp}</div>`;
+  }
+
+  saveState();
+  checkAllBadges();
+  renderHeader();
+  const nextBtn = document.getElementById("qNextBtn");
+  nextBtn.style.display = "inline-flex";
+  nextBtn.textContent = sIdx < sQs.length - 1 ? "Próxima →" : "Ver Resultado";
+}
+
+function nextStudyQuestion() {
+  if (sIdx < sQs.length - 1) { sIdx++; renderStudyQuestion(); }
+  else {
+    document.getElementById("studySession").style.display = "none";
+    document.getElementById("studyResult").style.display = "block";
+    const perfect = sCorrect === sQs.length;
+    document.getElementById("resIcon").textContent = perfect ? "💯" : sCorrect >= sQs.length / 2 ? "🎉" : "💪";
+    document.getElementById("resTitle").textContent = perfect ? "Perfeito!" : "Sessão concluída!";
+    document.getElementById("resSub").textContent = `Você acertou ${sCorrect} de ${sQs.length} questões em ${MODULES[curModKey].name}.`;
+    document.getElementById("resCorrect").textContent = sCorrect;
+    document.getElementById("resTotal").textContent = sQs.length;
+    document.getElementById("resXP").textContent = "+" + sXP;
+    document.getElementById("resStreak").textContent = sBestStreak;
+  }
+}
+
+/* ==========================================================================
+   8. INICIALIZAÇÃO
+   ========================================================================== */
+window.onload = function () {
+  loadState();
+  updateMuteButtons();
+  renderHeader();
+  resizeCanvas();
+  drawGame();
+};
+</script>
+</body>
+</html>
